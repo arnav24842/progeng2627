@@ -242,6 +242,38 @@ int main(){
         std::cout << newNot_found[i] << std::endl;
     }
 
+    grid = {
+       "zapplexyzwxbotyz"
+    };
+
+    words = {"bot", "apple"};
+    std::vector<std::string> new2Solution;
+    std::vector<std::string> new2Not_found;
+
+    find_words(grid, words, new2Solution, new2Not_found); 
+
+    expected_solution = {
+        "#apple#####bot##"
+    };
+
+    expected_not_found = {};
+
+    if( (new2Solution == expected_solution) && (new2Not_found == expected_not_found) ){
+        std::cout << "test passed" << std::endl;
+    }
+    else{
+        std::cout << "test failed" << std::endl;
+    }
+
+    std::cout << "Solution:" << std::endl;
+    for(int i = 0; i < new2Solution.size(); i++){
+        std::cout << new2Solution[i] << std::endl;
+    }
+
+    std::cout << "Not found:" << std::endl;
+    for(int i = 0; i < new2Not_found.size(); i++){
+        std::cout << new2Not_found[i] << std::endl;
+    }
 
 
 
