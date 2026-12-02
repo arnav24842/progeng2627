@@ -40,7 +40,7 @@ int twod_to_oned(int row, int col, int rowlen){
 int mfind(int n, const std::vector<int>& v){
     // write your code here
     for(int i=0; i < v.size(); i++){
-        if(v[i] == n){
+        if(v[i] == n){  
             return i;
         }
     } 
@@ -120,7 +120,7 @@ void get_subsq(int subs, const std::vector<int>& in, std::vector<int>& out){
 
     int colNum = (subs % subRowLen)*subRowLen;
 
-    int rowNum = (subs % subRowLen)*subRowLen;
+    int rowNum = (subs / subRowLen)*subRowLen;
 
     for(int i = rowNum; i < rowNum + subRowLen ; i++){
         for(int j = colNum; j < colNum + subRowLen ; j++){
