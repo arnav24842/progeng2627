@@ -25,7 +25,7 @@ int wordChecker(const std::string& gridString,const std::string& wordString){
 
     std::string wordLetters;
     std::string gridLetters;
-    bool set = false;
+    bool valid = false;
 
     int wordLen = wordString.size();
     int gridLen = gridString.size();
@@ -35,14 +35,14 @@ int wordChecker(const std::string& gridString,const std::string& wordString){
         for(int i=0; i<lenDif + 1; i++ ){
             for(int j=0; j < wordLen; j++){
                 if(gridString[j + i] != wordString[j]){
-                    set = false;
+                    valid = false;
                     j = wordLen;
                 }
                 else{
-                    set =true;
+                    valid =true;
                 }
             }
-            if(set){
+            if(valid){
                 return i;
         } 
         }
@@ -54,8 +54,8 @@ int wordChecker(const std::string& gridString,const std::string& wordString){
 
 void solutionString(std::vector<std::string>& solution,const std::vector<std::string> foundWords, const std::vector<std::string>& grid)
 {
-    int rowLen = grid[0].size();
-    int colLen = grid.size();
+    int rowLen = grid[0].size(); // same as number of columns
+    int colLen = grid.size();  // same as number of rows
 
     for(int i=0; i < colLen; i++){
         std::string hasthtag;
@@ -144,12 +144,7 @@ void find_words(
         }
     }
 
-
-
     solutionString(solution, foundWords, grid);
-
-
-
 }
 
 
@@ -209,10 +204,10 @@ int main(){
     };
 
     words = {"peanut", "bot", "mango", "apple", "cinnamon"};
-    std::vector<std::string> newSolution;
-    std::vector<std::string> newNot_found;
+    solution.clear();
+    not_found.clear();
 
-    find_words(grid, words, newSolution, newNot_found); 
+    find_words(grid, words, solution, not_found); 
 
     expected_solution = {
         "#apple#",
@@ -225,7 +220,7 @@ int main(){
 
     expected_not_found = {"mango", "cinnamon"};
 
-    if( (newSolution == expected_solution) && (newNot_found == expected_not_found) ){
+    if( (solution == expected_solution) && (not_found == expected_not_found) ){
         std::cout << "test passed" << std::endl;
     }
     else{
@@ -233,13 +228,13 @@ int main(){
     }
 
     std::cout << "Solution:" << std::endl;
-    for(int i = 0; i < newSolution.size(); i++){
-        std::cout << newSolution[i] << std::endl;
+    for(int i = 0; i < solution.size(); i++){
+        std::cout << solution[i] << std::endl;
     }
 
     std::cout << "Not found:" << std::endl;
-    for(int i = 0; i < newNot_found.size(); i++){
-        std::cout << newNot_found[i] << std::endl;
+    for(int i = 0; i < not_found.size(); i++){
+        std::cout << not_found[i] << std::endl;
     }
 
     grid = {
@@ -247,10 +242,10 @@ int main(){
     };
 
     words = {"bot", "apple"};
-    std::vector<std::string> new2Solution;
-    std::vector<std::string> new2Not_found;
+    solution.clear();
+    not_found.clear();
 
-    find_words(grid, words, new2Solution, new2Not_found); 
+    find_words(grid, words, solution, not_found); 
 
     expected_solution = {
         "#apple#####bot##"
@@ -258,7 +253,7 @@ int main(){
 
     expected_not_found = {};
 
-    if( (new2Solution == expected_solution) && (new2Not_found == expected_not_found) ){
+    if( (solution == expected_solution) && (not_found == expected_not_found) ){
         std::cout << "test passed" << std::endl;
     }
     else{
@@ -266,13 +261,13 @@ int main(){
     }
 
     std::cout << "Solution:" << std::endl;
-    for(int i = 0; i < new2Solution.size(); i++){
-        std::cout << new2Solution[i] << std::endl;
+    for(int i = 0; i < solution.size(); i++){
+        std::cout << solution[i] << std::endl;
     }
 
     std::cout << "Not found:" << std::endl;
-    for(int i = 0; i < new2Not_found.size(); i++){
-        std::cout << new2Not_found[i] << std::endl;
+    for(int i = 0; i < not_found.size(); i++){
+        std::cout << not_found[i] << std::endl;
     }
 
 
